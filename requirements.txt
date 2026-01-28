@@ -1,0 +1,76 @@
+# Paker v2.0 - Zazaki POS Tagger Requirements
+# Improved version with modern dependencies
+
+# File reading libraries (optional but recommended)
+PyPDF2>=3.0.1          # PDF file support
+python-docx>=0.8.11     # DOCX file support  
+openpyxl>=3.1.2         # Excel file support
+
+# Performance and system monitoring
+psutil>=5.9.0          # System and process monitoring
+memory-profiler>=0.60.0 # Memory usage profiling
+
+# Development and testing
+pytest>=7.4.0          # Testing framework
+pytest-asyncio>=0.21.0 # Async testing support
+pytest-cov>=4.1.0      # Coverage reporting
+pytest-mock>=3.11.1    # Mocking support
+
+# Web
+Flask>=3.0.0
+
+# Code quality and linting
+black>=23.7.0          # Code formatting
+isort>=5.12.0          # Import sorting
+mypy>=1.5.0            # Static type checking
+flake8>=6.0.0          # Linting
+pylint>=2.17.0         # Advanced linting
+
+# Performance profiling
+line-profiler>=4.1.0   # Line-by-line profiling
+py-spy>=0.3.14         # Sampling profiler
+
+# Logging enhancements
+rich>=13.5.0           # Rich logging and console output
+structlog>=23.1.0      # Structured logging
+
+# Security
+cryptography>=41.0.0   # Cryptographic functions
+
+# Standard library modules (no installation needed)
+# - re (regex)
+# - os (operating system interface)
+# - csv (comma separated values)
+# - json (JavaScript Object Notation)
+# - datetime (date and time)
+# - logging (log messages)
+# - zipfile (ZIP archive support)
+# - xml.etree.ElementTree (XML parsing)
+# - threading (thread support)
+# - subprocess (subprocess management)
+# - collections (specialized container datatypes)
+# - pathlib (object-oriented filesystem paths)
+# - functools (functional programming tools)
+# - time (time-related functions)
+# - hashlib (secure hashes and message digests)
+# - weakref (weak references)
+
+# System requirements
+# - Python 3.7+ (recommended: 3.9+)
+# - Hunspell (must be installed separately via system package manager)
+#   Ubuntu/Debian: sudo apt install hunspell libhunspell-dev
+#   Windows: Download from https://github.com/hunspell/hunspell/releases
+#   macOS: brew install hunspell
+# - Zazaki dictionary files (.dic and .aff)
+
+# Optional dependencies for enhanced functionality
+# requests>=2.31.0      # HTTP requests (if web features added)
+# numpy>=1.24.0         # Numerical computations (if ML features added)
+# pandas>=2.0.0         # Data analysis (if corpus analysis added)
+
+# Installation instructions:
+# pip install -r requirements_improved.txt
+
+# For development:
+# pip install -r requirements_improved.txt
+# pip install -e .

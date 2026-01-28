@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Paker Web - Kurdish POS Tagger</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Paker Web</h1>
+        <p>POS tagging for Sorani, Kurmanci, and Zazaki</p>
+      </header>
+
+      <section class="card">
+        <form method="post" action="/analyze">
+          <div class="grid">
+            <div class="row">
+              <label for="dialect">Dialect</label>
+              <select id="dialect" name="dialect">
+                {% for key, name in dialects.items() %}
+                  <option value="{{ key }}" {% if key == selected_dialect %}selected{% endif %}>{{ name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="row">
+              <label for="mode">Analysis Mode</label>
+              <select id="mode" name="mode">
+                <option value="hunspell_fallback" {% if selected_mode == "hunspell_fallback" %}selected{% endif %}>Hunspell + Fallback</option>
+                <option value="hunspell_only" {% if selected_mode == "hunspell_only" %}selected{% endif %}>Hunspell Only</option>
+                <option value="legacy" {% if selected_mode == "legacy" %}selected{% endif %}>Legacy</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <label for="text">Text</label>
+            <textarea id="text" name="text" rows="6" placeholder="Enter text here">{{ input_text }}</textarea>
+          </div>
+
+          <div class="row actions">
+            <button type="submit">Analyze</button>
+            <a class="secondary" href="/validate">Validate Dictionaries</a>
+          </div>
+        </form>
+      </section>
+
+      <section class="card info">
+        <h3>Dictionary Source</h3>
+        <p>
+          This site uses KurdishHunspell dictionaries for Sorani, Kurmanci, and Zazaki.
+          Source: <a href="https://github.com/sinaahmadi/KurdishHunspell" target="_blank" rel="noopener">KurdishHunspell</a>.
+        </p>
+        <p>License file: <code>third_party/licenses/KurdishHunspell.LICENSE</code></p>
+      </section>
+
+      {% if errors %}
+      <section class="card error">
+        <h3>Errors</h3>
+        <ul>
+          {% for error in errors %}
+            <li>{{ error }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% if validation %}
+      <section class="card">
+        <h3>Dictionary Validation</h3>
+        <ul>
+          {% for key, name in dialects.items() %}
+            <li>
+              <strong>{{ name }}:</strong>
+              {% if validation[key] == "ok" %}
+                ✅ OK
+              {% else %}
+                ❌ {{ validation[key] }}
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% if results %}
+      <section class="card">
+        <div class="results-header">
+          <h3>Results</h3>
+          <form method="post" action="/export" class="export-form">
+            <input type="hidden" name="text" value="{{ input_text }}">
+            <input type="hidden" name="dialect" value="{{ selected_dialect }}">
+            <input type="hidden" name="mode" value="{{ selected_mode }}">
+            <select name="export_format">
+              <option value="tagged">Tagged Corpus (.tagged)</option>
+              <option value="conllu">CoNLL-U (.conllu)</option>
+              <option value="csv">CSV (.csv)</option>
+              <option value="json">JSON (.json)</option>
+            </select>
+            <button type="submit">Download</button>
+          </form>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Word</th>
+                <th>POS</th>
+                <th>Confidence</th>
+                <th>Analysis</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for r in results %}
+              <tr class="{% if r.pos_tag == 'UNK' %}unk{% elif r.confidence < 0.5 %}low{% elif r.confidence >= 0.8 %}high{% endif %}">
+                <td>{{ r.word }}</td>
+                <td>{{ r.pos_tag }}</td>
+                <td>{{ "%.2f"|format(r.confidence) }}</td>
+                <td>{{ r.analysis }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      {% endif %}
+    </main>
+  </body>
+</html>
+

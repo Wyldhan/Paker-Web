@@ -1,0 +1,165 @@
+body {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  margin: 0;
+  background: radial-gradient(circle at top, #f6f9ff 0%, #f5f6f8 55%, #eef1f6 100%);
+  color: #1f2430;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 32px auto;
+  padding: 0 20px 56px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+header h1 {
+  margin: 0 0 6px;
+  font-size: 28px;
+}
+
+header p {
+  margin: 0;
+  color: #4b5565;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e6e9ef;
+  border-radius: 14px;
+  padding: 18px;
+  margin-top: 18px;
+  box-shadow: 0 10px 30px rgba(17, 24, 39, 0.08);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+label {
+  font-weight: 600;
+}
+
+select, textarea, button {
+  font-size: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #d6dbe4;
+  background: #fff;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.actions {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+button {
+  background: linear-gradient(135deg, #2f6fed, #5b8cff);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(47, 111, 237, 0.25);
+}
+
+button:hover {
+  filter: brightness(0.95);
+}
+
+a.secondary {
+  display: inline-block;
+  padding: 10px 12px;
+  border: 1px solid #d6dbe4;
+  border-radius: 10px;
+  color: #1f2430;
+  text-decoration: none;
+  background: #f8f9fb;
+}
+
+a.secondary:hover {
+  background: #eef1f6;
+}
+
+.error {
+  border-color: #f1b0b7;
+  background: #fff5f6;
+}
+
+.info {
+  border-color: #cfe3ff;
+  background: #f4f8ff;
+}
+
+.info a {
+  color: #2f6fed;
+  text-decoration: none;
+}
+
+.info a:hover {
+  text-decoration: underline;
+}
+
+.results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.export-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  text-align: left;
+  border-bottom: 1px solid #eceff3;
+  padding: 10px;
+  vertical-align: top;
+}
+
+tr.unk td {
+  color: #b00020;
+}
+
+tr.low td {
+  color: #b06b00;
+}
+
+tr.high td {
+  color: #1b5e20;
+}
+

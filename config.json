@@ -1,0 +1,49 @@
+{
+  "hunspell_timeout": 5,
+  "cache_size": 10000,
+  "batch_size": 100,
+  "max_workers": 4,
+  "window_width": 1200,
+  "window_height": 900,
+  "theme": "clam",
+  "max_file_size_mb": 100,
+  "supported_encodings": [
+    "utf-8",
+    "latin-1",
+    "cp1254",
+    "iso-8859-9"
+  ],
+  "supported_formats": [
+    ".txt",
+    ".pdf",
+    ".docx",
+    ".doc",
+    ".rtf",
+    ".odt",
+    ".xlsx",
+    ".xls"
+  ],
+  "default_analysis_mode": "hunspell_fallback",
+  "enable_cache": true,
+  "cache_cleanup_threshold": 0.8,
+  "log_level": "INFO",
+  "log_file": "app.log",
+  "enable_performance_logging": true,
+  "validate_file_paths": true,
+  "sanitize_inputs": true,
+  "max_input_length": 1000000,
+  "dialect_dictionaries": {
+    "sorani": {
+      "dic": "dictionaries/ckb/ckb-Arab.dic",
+      "aff": "dictionaries/ckb/ckb-Arab.aff"
+    },
+    "kurmanci": {
+      "dic": "dictionaries/kmr/kmr-Latn.dic",
+      "aff": "dictionaries/kmr/kmr-Latn.aff"
+    },
+    "zazaki": {
+      "dic": "dictionaries/zza/zza-Latn.dic",
+      "aff": "dictionaries/zza/zza-Latn.aff"
+    }
+  }
+}
